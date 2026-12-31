@@ -1,0 +1,37 @@
+name: Build Plugin
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Detect Paper API and build
+        run: |
+          METADATA=$(curl -fsSL https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml)
+          PAPER_VER=$(echo "$METADATA" | grep -oE '<version>[^<]+</version>' | sed 's/<[^>]*>//g' | grep -E '^26\.3' | tail -n 1 || true)
+          if [ -z "$PAPER_VER" ]; then
+            PAPER_VER=$(echo "$METADATA" | grep -oE '<version>[^<]+</version>' | sed 's/<[^>]*>//g' | grep -E '^26\.' | tail -n 1 || true)
+          fi
+          if [ -z "$PAPER_VER" ]; then
+            PAPER_VER="1.21.4-R0.1-SNAPSHOT"
+          fi
+          echo "Using paper-api: $PAPER_VER"
+          mvn -B clean package -Dpaper.api.version="$PAPER_VER"
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMPAirdrops
+          path: target/*.jar
