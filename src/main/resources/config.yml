@@ -1,0 +1,173 @@
+settings:
+  world: "world"
+  auto-spawn: true
+  min-players: 2
+  interval-min-minutes: 45
+  interval-max-minutes: 90
+  center-x: 0
+  center-z: 0
+  min-radius: 200
+  max-radius: 1800
+  expire-after-unlock-seconds: 600
+  max-wait-after-boss-kill-seconds: 30
+  boss-leash-radius: 35.0
+  flare-cooldown-seconds: 15
+
+discord:
+  # Якщо true і webhook-url порожній — автоматично шле через SMPDiscord (/smpds event)
+  use-smpdiscord: true
+  # За бажанням встав URL вебхука #івенти-і-дропи для кольорових карток під кожну рідкість
+  webhook-url: ""
+  notify-unlock: true
+  notify-boss-kill: true
+
+# Формат луту: "MATERIAL | min-max | шанс% | чари=lvl,... | &кольорова назва"
+tiers:
+  common:
+    display-name: "Звичайний"
+    color: "&f"
+    bar-color: "WHITE"
+    embed-color: "9807270"
+    weight: 35
+    unlock-seconds: 90
+    rolls: 6
+    boss:
+      chance: 20.0
+      entity: "VINDICATOR"
+      name: "&fРозбійник-Капітан"
+      health: 120.0
+      damage: 7.0
+      armor: 6.0
+      scale: 1.05
+      xp: 80
+      minion-entity: "PILLAGER"
+      minion-count: 1
+      phases: 1
+      top1-bonus: "DIAMOND | 1-2 | 100"
+    loot:
+      - "BREAD | 6-14 | 85"
+      - "COOKED_BEEF | 4-10 | 70"
+      - "COAL | 8-20 | 80"
+      - "IRON_INGOT | 4-12 | 75"
+      - "RAW_IRON | 4-10 | 55"
+      - "GOLD_INGOT | 2-6 | 50"
+      - "COPPER_INGOT | 8-18 | 60"
+      - "ARROW | 12-28 | 70"
+      - "COBBLESTONE | 16-32 | 45"
+      - "EXPERIENCE_BOTTLE | 2-6 | 45"
+      - "EMERALD | 2-5 | 40"
+      - "DIAMOND | 1-2 | 25"
+      - "IRON_SWORD | 1-1 | 30 | sharpness=2,unbreaking=2"
+      - "POISONOUS_POTATO | 1-3 | 25"
+
+  rare:
+    display-name: "Рідкісний"
+    color: "&b"
+    bar-color: "BLUE"
+    embed-color: "3447003"
+    weight: 35
+    unlock-seconds: 120
+    rolls: 7
+    boss:
+      chance: 55.0
+      entity: "WITHER_SKELETON"
+      name: "&bВартовий Попелу"
+      health: 240.0
+      damage: 10.0
+      armor: 10.0
+      scale: 1.15
+      xp: 180
+      minion-entity: "WITHER_SKELETON"
+      minion-count: 2
+      phases: 2
+      top1-bonus: "GOLDEN_APPLE | 2-4 | 100"
+    loot:
+      - "DIAMOND | 3-7 | 80"
+      - "EMERALD | 6-16 | 75"
+      - "GOLD_INGOT | 8-18 | 70"
+      - "IRON_BLOCK | 1-3 | 55"
+      - "GOLDEN_APPLE | 2-5 | 65"
+      - "ENDER_PEARL | 4-10 | 60"
+      - "EXPERIENCE_BOTTLE | 8-18 | 70"
+      - "OBSIDIAN | 6-14 | 55"
+      - "TOTEM_OF_UNDYING | 1-1 | 22"
+      - "DIAMOND_SWORD | 1-1 | 35 | sharpness=3,unbreaking=3"
+      - "DIAMOND_PICKAXE | 1-1 | 35 | efficiency=4,unbreaking=3"
+      - "DIAMOND_CHESTPLATE | 1-1 | 30 | protection=3,unbreaking=3"
+      - "BLAZE_ROD | 3-7 | 50"
+      - "FLARE:COMMON | 1-1 | 10"
+
+  epic:
+    display-name: "Епічний"
+    color: "&6"
+    bar-color: "YELLOW"
+    embed-color: "15844367"
+    weight: 22
+    unlock-seconds: 180
+    rolls: 8
+    boss:
+      chance: 85.0
+      entity: "PIGLIN_BRUTE"
+      name: "&6Король Незеру"
+      health: 420.0
+      damage: 13.0
+      armor: 14.0
+      scale: 1.25
+      xp: 350
+      minion-entity: "WITHER_SKELETON"
+      minion-count: 2
+      phases: 2
+      top1-bonus: "NETHERITE_INGOT | 1-1 | 100"
+    loot:
+      - "DIAMOND | 6-14 | 85"
+      - "DIAMOND_BLOCK | 1-2 | 45"
+      - "NETHERITE_SCRAP | 1-3 | 65"
+      - "NETHERITE_INGOT | 1-1 | 35"
+      - "NETHERITE_UPGRADE_SMITHING_TEMPLATE | 1-1 | 40"
+      - "TOTEM_OF_UNDYING | 1-2 | 50"
+      - "GOLDEN_APPLE | 4-8 | 75"
+      - "ENCHANTED_GOLDEN_APPLE | 1-1 | 22"
+      - "END_CRYSTAL | 2-4 | 45"
+      - "SHULKER_SHELL | 2-4 | 45"
+      - "TRIAL_KEY | 1-2 | 40"
+      - "OMINOUS_TRIAL_KEY | 1-1 | 28"
+      - "EXPERIENCE_BOTTLE | 16-32 | 70"
+      - "NETHERITE_PICKAXE | 1-1 | 20 | efficiency=5,fortune=3,unbreaking=3"
+      - "FLARE:RANDOM | 1-1 | 18"
+
+  mythic:
+    display-name: "Містичний"
+    color: "&d"
+    bar-color: "PURPLE"
+    embed-color: "10181046"
+    weight: 8
+    unlock-seconds: 240
+    rolls: 9
+    boss:
+      chance: 100.0
+      entity: "WITHER_SKELETON"
+      name: "&d&lМістичний Архонт"
+      health: 650.0
+      damage: 16.0
+      armor: 18.0
+      scale: 1.35
+      xp: 700
+      minion-entity: "PIGLIN_BRUTE"
+      minion-count: 3
+      phases: 3
+      top1-bonus: "ENCHANTED_GOLDEN_APPLE | 2-3 | 100"
+    loot:
+      - "NETHERITE_INGOT | 1-3 | 85"
+      - "NETHERITE_BLOCK | 1-1 | 18"
+      - "DIAMOND_BLOCK | 2-4 | 75"
+      - "ENCHANTED_GOLDEN_APPLE | 1-3 | 70"
+      - "TOTEM_OF_UNDYING | 1-3 | 75"
+      - "NETHER_STAR | 1-1 | 40"
+      - "HEAVY_CORE | 1-1 | 20"
+      - "MACE | 1-1 | 12 | density=4,wind_burst=1,unbreaking=3 | &d&lМолот Архонта"
+      - "ELYTRA | 1-1 | 18 | unbreaking=3,mending=1 | &d&lКрила Безодні"
+      - "TRIDENT | 1-1 | 28 | loyalty=3,impaling=5,channeling=1,unbreaking=3 | &b&lСпис Бурі"
+      - "NETHERITE_SWORD | 1-1 | 40 | sharpness=5,fire_aspect=2,looting=3,unbreaking=3,mending=1 | &d&lКлинок Архонта"
+      - "NETHERITE_CHESTPLATE | 1-1 | 35 | protection=4,thorns=3,unbreaking=3,mending=1 | &d&lПанцир Архонта"
+      - "NETHERITE_UPGRADE_SMITHING_TEMPLATE | 1-2 | 60"
+      - "FLARE:EPIC | 1-1 | 25"
