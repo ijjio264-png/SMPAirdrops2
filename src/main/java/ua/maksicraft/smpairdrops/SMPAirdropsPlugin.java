@@ -1057,38 +1057,43 @@ public class SMPAirdropsPlugin extends JavaPlugin implements Listener, CommandEx
     private void spawnBeamParticles(ActiveDrop drop) {
         World w = drop.location.getWorld();
         if (w == null) return;
-        String pName = switch (drop.tier.id) {
-            case "mythic" -> "DRAGON_BREATH";
-            case "epic" -> "FLAME";
-            case "rare" -> "SOUL_FIRE_FLAME";
-            default -> "CLOUD";
+        Particle particle = switch (drop.tier.id) {
+            case "mythic" -> safeParticle("WITCH", "PORTAL", "CLOUD");
+            case "epic" -> safeParticle("FLAME", "CLOUD");
+            case "rare" -> safeParticle("SOUL_FIRE_FLAME", "CLOUD");
+            default -> safeParticle("CLOUD");
         };
-        Particle particle = safeParticle(pName, "FLAME", "CLOUD");
         if (particle == null) return;
         double bx = drop.location.getX() + 0.5;
         double bz = drop.location.getZ() + 0.5;
         double baseY = drop.location.getY() + 1.0;
-        for (double dy = 0; dy <= 28.0; dy += 1.75) {
-            w.spawnParticle(particle, bx, baseY + dy, bz, 1, 0.12, 0.1, 0.12, 0.01);
-        }
+        try {
+            for (double dy = 0; dy <= 28.0; dy += 1.75) {
+                w.spawnParticle(particle, bx, baseY + dy, bz, 1, 0.12, 0.1, 0.12, 0.01);
+            }
+        } catch (IllegalArgumentException ignored) {}
     }
 
     private void spawnSafeParticle(Location loc, int count, double ox, double oy, double oz, double speed, String... names) {
         Particle p = safeParticle(names);
         if (p != null && loc.getWorld() != null) {
-            loc.getWorld().spawnParticle(p, loc, count, ox, oy, oz, speed);
+            try {
+                loc.getWorld().spawnParticle(p, loc, count, ox, oy, oz, speed);
+            } catch (IllegalArgumentException ignored) {}
         }
     }
 
     private Particle safeParticle(String... names) {
         for (String n : names) {
             try {
-                return Particle.valueOf(n);
+                Particle p = Particle.valueOf(n);
+                if (p.getDataType() == Void.class) {
+                    return p;
+                }
             } catch (IllegalArgumentException ignored) {}
         }
         return null;
     }
-
     private void cleanupActiveDrop() {
         ActiveDrop drop = this.activeDrop;
         this.activeDrop = null;
