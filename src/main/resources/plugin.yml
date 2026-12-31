@@ -1,0 +1,14 @@
+name: SMPAirdrops
+version: 1.0.0
+main: ua.maksicraft.smpairdrops.SMPAirdropsPlugin
+api-version: '1.21'
+softdepend: [SMPDiscord]
+commands:
+  airdrop:
+    description: Аірдропи з босами-охоронцями
+    aliases: [ad, drop]
+    usage: /airdrop [info|spawn|stop|tp|flare|reload]
+permissions:
+  smpairdrops.admin:
+    description: Керування аірдропами
+    default: op
