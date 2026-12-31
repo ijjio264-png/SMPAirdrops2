@@ -1472,15 +1472,18 @@ public class SMPAirdropsPlugin extends JavaPlugin implements Listener, CommandEx
             drop.remainingUnlockSeconds = maxWaitAfterBossKillSeconds;
         }
 
-        List> top = new ArrayList<>(drop.bossDamage.entrySet());
-        top.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
+        List<UUID> top = new ArrayList<>(drop.bossDamage.keySet());
+        top.sort((a, b) -> Double.compare(
+            drop.bossDamage.getOrDefault(b, 0.0),
+            drop.bossDamage.getOrDefault(a, 0.0)
+        ));
 
         Bukkit.broadcast(AMP.deserialize("&8[&6Аірдроп&8] " + drop.tier.bossName + " &aповержений!"));
         StringBuilder topText = new StringBuilder();
         for (int i = 0; i < Math.min(3, top.size()); i++) {
-            Map.Entry<UUID, Double> e = top.get(i);
-            String name = drop.damageNames.getOrDefault(e.getKey(), "Гравець");
-            int dmg = (int) Math.round(e.getValue());
+            UUID uid = top.get(i);
+            String name = drop.damageNames.getOrDefault(uid, "Гравець");
+            int dmg = (int) Math.round(drop.bossDamage.getOrDefault(uid, 0.0));
             Bukkit.broadcast(Component.text("  " + (i + 1) + ". " + name + " — " + dmg + " шкоди",
                 i == 0 ? NamedTextColor.GOLD : NamedTextColor.GRAY));
             topText.append(i + 1).append(". **").append(name).append("** (`").append(dmg).append(" HP`)\n");
@@ -1489,7 +1492,7 @@ public class SMPAirdropsPlugin extends JavaPlugin implements Listener, CommandEx
         if (!top.isEmpty() && drop.tier.top1Bonus != null) {
             ItemStack bonus = buildItem(drop.tier.top1Bonus);
             if (bonus != null) {
-                Player top1 = Bukkit.getPlayer(top.get(0).getKey());
+                Player top1 = Bukkit.getPlayer(top.get(0));
                 if (top1 != null && top1.isOnline()) {
                     Map<Integer, ItemStack> rem = top1.getInventory().addItem(bonus);
                     for (ItemStack left : rem.values()) {
