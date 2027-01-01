@@ -1520,6 +1520,13 @@ public class SMPAirdropsPlugin extends JavaPlugin implements Listener, CommandEx
                     "topadmin addarchon " + top1Name + " 1"
                 );
             }
+            if (Bukkit.getPluginManager().isPluginEnabled("SMPTitles")) {
+            Bukkit.dispatchCommand(
+                Bukkit.getConsoleSender(),
+                "titlesadmin give " + top1Name + " title archon_slayer"
+            );
+        }
+    }
         }
 
         if (drop.remainingUnlockSeconds > 0) {
