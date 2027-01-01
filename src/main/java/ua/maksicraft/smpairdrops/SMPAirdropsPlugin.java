@@ -1511,22 +1511,22 @@ public class SMPAirdropsPlugin extends JavaPlugin implements Listener, CommandEx
             }
         }
 
-        if (!top.isEmpty() && "mythic".equals(drop.tier.id)
-                && Bukkit.getPluginManager().isPluginEnabled("SMPTops")) {
+        if (!top.isEmpty() && "mythic".equals(drop.tier.id)) {
             String top1Name = drop.damageNames.get(top.get(0));
             if (top1Name != null && !top1Name.isBlank()) {
-                Bukkit.dispatchCommand(
-                    Bukkit.getConsoleSender(),
-                    "topadmin addarchon " + top1Name + " 1"
-                );
+                if (Bukkit.getPluginManager().isPluginEnabled("SMPTops")) {
+                    Bukkit.dispatchCommand(
+                        Bukkit.getConsoleSender(),
+                        "topadmin addarchon " + top1Name + " 1"
+                    );
+                }
+                if (Bukkit.getPluginManager().isPluginEnabled("SMPTitles")) {
+                    Bukkit.dispatchCommand(
+                        Bukkit.getConsoleSender(),
+                        "titlesadmin give " + top1Name + " title archon_slayer"
+                    );
+                }
             }
-            if (Bukkit.getPluginManager().isPluginEnabled("SMPTitles")) {
-            Bukkit.dispatchCommand(
-                Bukkit.getConsoleSender(),
-                "titlesadmin give " + top1Name + " title archon_slayer"
-            );
-        }
-    }
         }
 
         if (drop.remainingUnlockSeconds > 0) {
