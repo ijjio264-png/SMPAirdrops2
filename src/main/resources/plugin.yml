@@ -2,7 +2,7 @@ name: SMPAirdrops
 version: 1.0.0
 main: ua.maksicraft.smpairdrops.SMPAirdropsPlugin
 api-version: '1.21'
-softdepend: [SMPDiscord, SMPTops]
+softdepend: [SMPDiscord, SMPTops, SMPTitles]
 commands:
   airdrop:
     description: Аірдропи з босами-охоронцями
